@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output and generated files
+dist/
+dist-fixture/
+dist-subpath/
+.ssr-build/
+dist-ssr/
+.fixture-public/
+.site-public/
+src/generated/*
+!src/generated/.gitkeep
+coverage/
+.cache/
+playwright-report/
+test-results/
+blob-report/
+
+# Local files
+.DS_Store
+Thumbs.db
+*.local
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local-only working files
+.opencode/opencode-loop/
+examples/

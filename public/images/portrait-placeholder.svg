@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-labelledby="portrait-placeholder-title portrait-placeholder-desc">
+  <title id="portrait-placeholder-title">Botanical portrait placeholder</title>
+  <desc id="portrait-placeholder-desc">Neutral arched landscape illustration with a leafy branch and soft hills in emerald and sage tones.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9F2EB"/>
+      <stop offset="0.55" stop-color="#D3E6D8"/>
+      <stop offset="1" stop-color="#B8D8C2"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#28664F"/>
+      <stop offset="1" stop-color="#0E3B2B"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#167D55"/>
+      <stop offset="1" stop-color="#0B2A20"/>
+    </linearGradient>
+    <linearGradient id="leafBright" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65C596"/>
+      <stop offset="1" stop-color="#167D55"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F8FBF8" stop-opacity="0.92"/>
+      <stop offset="0.72" stop-color="#EEF5EF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#EEF5EF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="596" cy="258" r="252" fill="url(#halo)"/>
+  <circle cx="596" cy="258" r="156" fill="#F5F7F4" opacity="0.72"/>
+  <circle cx="596" cy="258" r="112" fill="#E2EFE6" opacity="0.9"/>
+  <circle cx="596" cy="258" r="154" fill="none" stroke="#F8FBF8" stroke-width="3" opacity="0.55"/>
+  <circle cx="124" cy="470" r="118" fill="#F8FBF8" opacity="0.26" filter="url(#softBlur)"/>
+  <path d="M0 742C132 632 292 598 464 640c120 30 232 30 336-8v368H0z" fill="url(#hillBack)" opacity="0.95"/>
+  <path d="M0 836c148-98 318-124 492-72 126 37 222 42 308 18v218H0z" fill="url(#hillFront)"/>
+  <path d="M0 836c148-98 318-124 492-72 126 37 222 42 308 18" fill="none" stroke="#94D3B0" stroke-width="3" opacity="0.28"/>
+  <path d="M168 792c76-126 164-228 250-316 66-66 142-142 196-236" fill="none" stroke="#0B2A20" stroke-width="12" stroke-linecap="round" opacity="0.88"/>
+  <g fill="url(#leafBright)">
+    <ellipse cx="262" cy="688" rx="72" ry="29" transform="rotate(-40 262 688)"/>
+    <ellipse cx="334" cy="612" rx="68" ry="27" transform="rotate(-46 334 612)" fill="#2F8E66"/>
+    <ellipse cx="404" cy="536" rx="62" ry="25" transform="rotate(-52 404 536)"/>
+    <ellipse cx="470" cy="454" rx="57" ry="23" transform="rotate(-58 470 454)" fill="#2F8E66"/>
+    <ellipse cx="532" cy="370" rx="52" ry="21" transform="rotate(-64 532 370)" fill="#94D3B0"/>
+  </g>
+  <g fill="#52B788">
+    <ellipse cx="230" cy="768" rx="62" ry="25" transform="rotate(-34 230 768)" fill="#28664F"/>
+    <ellipse cx="372" cy="742" rx="66" ry="26" transform="rotate(24 372 742)"/>
+    <ellipse cx="448" cy="648" rx="60" ry="24" transform="rotate(18 448 648)" fill="#247A58"/>
+    <ellipse cx="520" cy="556" rx="55" ry="22" transform="rotate(12 520 556)"/>
+    <ellipse cx="584" cy="462" rx="48" ry="20" transform="rotate(8 584 462)" fill="#94D3B0"/>
+  </g>
+  <g fill="#94D3B0">
+    <circle cx="174" cy="238" r="5" opacity="0.72"/>
+    <circle cx="128" cy="318" r="3.5" opacity="0.56"/>
+    <circle cx="706" cy="512" r="4" opacity="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" role="img" aria-label="Book cover for The Quiet Workshop, a fictional fixture book">
+  <rect width="800" height="1100" fill="#0E3B2B"/>
+  <rect x="36" y="36" width="728" height="1028" rx="14" fill="none" stroke="#94D3B0" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="622" cy="290" r="210" fill="#28664F"/>
+  <circle cx="622" cy="290" r="142" fill="#52B788" opacity=".45"/>
+  <path d="M80 800c150-166 270-186 420-110s190 62 300-26" fill="none" stroke="#94D3B0" stroke-width="3" opacity=".5"/>
+  <g font-family="Lora, Georgia, serif" fill="#F1F5F2">
+    <text x="82" y="676" font-size="76">The Quiet</text>
+    <text x="82" y="764" font-size="76">Workshop</text>
+  </g>
+  <text x="86" y="834" font-family="Manrope, Arial, sans-serif" font-size="24" letter-spacing="6" fill="#94D3B0">A. FIXTURE</text>
+  <rect x="86" y="890" width="90" height="4" rx="2" fill="#94D3B0"/>
+  <text x="86" y="950" font-family="Inter, Arial, sans-serif" font-size="20" fill="#B7D0C0">Fixture book cover · not a real publication</text>
+</svg>

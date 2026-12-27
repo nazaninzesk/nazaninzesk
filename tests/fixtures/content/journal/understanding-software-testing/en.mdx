@@ -1,0 +1,127 @@
+---
+title: "Understanding Software Testing"
+slug: "understanding-software-testing"
+description: "A practical introduction to software testing: what it is for, how to choose the right layer, and how to build confidence without slowing down."
+excerpt: "A practical introduction to software quality and testing, from first principles to a small, dependable test suite."
+locale: en
+translationKey: "understanding-software-testing"
+publishedAt: "2026-11-20"
+updatedAt: "2026-12-01"
+category: "software-testing"
+tags:
+  - testing
+  - quality-assurance
+  - learning
+draft: false
+featured: true
+cover: "./assets/cover.svg"
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+Software testing is often described as a phase that happens after the “real work” is finished. In practice, it is closer to a conversation with your future self: a way of checking that the behaviour you promised is still true after the next change.
+
+<Callout variant="tip" title="Start with a question">
+  A good test answers a specific question about behaviour. Before writing one, say the question out
+  loud: “When the cart is empty, is checkout disabled?”
+</Callout>
+
+## Why testing belongs in engineering
+
+Every feature makes a promise. A button saves the draft; a page works with a keyboard; an import rejects malformed data instead of quietly losing it. Testing is how those promises stay visible.
+
+It is also a design tool. Code that is hard to test is usually doing too many things at once.
+
+## A practical testing pyramid
+
+![Three layers of tests: many fast unit tests, fewer integration tests, and a small number of browser tests](./assets/diagram.svg "A practical testing pyramid")
+
+The exact shape matters less than the balance. Move each check to the lowest layer that can observe the behaviour honestly.
+
+| Layer       | Speed  | Best for                                             |
+| ----------- | ------ | ---------------------------------------------------- |
+| Unit        | Fast   | Pure logic, validation rules, formatting             |
+| Integration | Medium | Content pipelines, data loading, component contracts |
+| End-to-end  | Slower | Critical journeys in a real browser                  |
+
+### Unit tests
+
+Unit tests are cheapest when a function has one clear responsibility.
+
+```ts title="reading-time.test.ts"
+import { expect, test } from "vitest";
+import { calculateReadingTime } from "../src/reading-time";
+
+test("returns at least one minute for short notes", () => {
+  expect(calculateReadingTime("A short note.")).toBe(1);
+});
+```
+
+### Integration tests
+
+Integration tests check that pieces agree with one another—for example, that frontmatter validation rejects a bad date before the content reaches a page.
+
+### End-to-end tests
+
+Browser tests are most valuable on the few journeys where layout, focus, routing, and JavaScript all meet.
+
+<CodeTabs
+  tabs={[
+    {
+      label: "Install",
+      language: "bash",
+      code: "pnpm add -D @playwright/test\npnpm exec playwright install chromium",
+    },
+    {
+      label: "Smoke test",
+      language: "ts",
+      code: 'test("opens the journal article", async ({ page }) => {\n  await page.goto("/journal/understanding-software-testing/");\n  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();\n});',
+    },
+  ]}
+/>
+
+## Testing behaviour, not implementation
+
+A test that reaches into private state will break when you refactor, even if the product still works. Prefer what a user or caller can observe:
+
+- A role, label, or visible result.
+- A returned value or rejected input.
+- A navigation target or stored preference.
+
+<Quote cite="A useful reminder from the fixture">
+  If a test can only pass by copying the implementation, it is documenting today’s code—not
+  protecting tomorrow’s behaviour.
+</Quote>
+
+## Common pitfalls
+
+<Details summary="What makes a test suite annoying?">
+  Slow feedback, flaky timing assumptions, and tests that fail for reasons unrelated to the change.
+  Keep fixtures small and make failures explain themselves.
+</Details>
+
+<Callout variant="warning" title="Watch for false confidence">
+  A green browser test that never checks the result is slower than no test at all. Assert the
+  outcome, not just that the page loaded.
+</Callout>
+
+## A checklist to take away
+
+- [ ] Can I name the behaviour this test protects?
+- [ ] Is this the cheapest layer that can observe it?
+- [ ] Will the failure message tell me where to look?
+- [ ] Does the test avoid depending on animation timing or network speed?
+
+For a related read on organising the code under test, see [Structuring React projects](/journal/structuring-react-projects/).
+
+<References
+  items={[
+    {
+      label: "Fixture reference: testing glossary",
+      href: "https://example.com/fixtures/testing-glossary",
+    },
+    { label: "Related fixture note", href: "/journal/structuring-react-projects/" },
+  ]}
+/>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Abstract fixture artwork for testing the optional portrait layout">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D8EBDF"/><stop offset="1" stop-color="#A9CEB8"/></linearGradient>
+    <linearGradient id="parc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#167D55"/><stop offset="1" stop-color="#0E3B2B"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#EEF3EE"/>
+  <rect width="800" height="1000" fill="url(#pbg)" opacity=".72"/>
+  <circle cx="610" cy="260" r="188" fill="#F5F7F4" opacity=".8"/>
+  <circle cx="610" cy="260" r="118" fill="#D8EBDF"/>
+  <path d="M182 892c78-142 166-232 252-322 62-66 136-138 188-224" fill="none" stroke="#0E3B2B" stroke-width="10" stroke-linecap="round" opacity=".82"/>
+  <g fill="#167D55">
+    <ellipse cx="278" cy="712" rx="70" ry="28" transform="rotate(-42 278 712)"/>
+    <ellipse cx="348" cy="636" rx="66" ry="26" transform="rotate(-46 348 636)"/>
+    <ellipse cx="416" cy="556" rx="60" ry="25" transform="rotate(-52 416 556)"/>
+    <ellipse cx="214" cy="788" rx="62" ry="25" transform="rotate(-36 214 788)" fill="#28664F"/>
+    <ellipse cx="512" cy="482" rx="56" ry="23" transform="rotate(-58 512 482)" fill="#28664F"/>
+  </g>
+  <g fill="#52B788">
+    <ellipse cx="386" cy="750" rx="64" ry="25" transform="rotate(24 386 750)"/>
+    <ellipse cx="462" cy="654" rx="58" ry="23" transform="rotate(18 462 654)" fill="#247A58"/>
+    <ellipse cx="544" cy="558" rx="52" ry="22" transform="rotate(12 544 558)"/>
+  </g>
+  <path d="M0 882c158-86 326-112 486-74 128 30 224 36 314 10v182H0z" fill="#0E3B2B" opacity=".92"/>
+  <g font-family="Manrope, Arial, sans-serif" text-anchor="middle">
+    <text x="400" y="938" font-size="24" font-weight="700" letter-spacing="5" fill="#94D3B0">FIXTURE ARTWORK</text>
+    <text x="400" y="968" font-size="16" fill="#B7D0C0">Optional portrait layout test asset — not a photograph</text>
+  </g>
+</svg>

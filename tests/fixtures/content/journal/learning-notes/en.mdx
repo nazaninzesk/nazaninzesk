@@ -1,0 +1,45 @@
+---
+title: "Learning Notes: Accessible Design Systems"
+slug: "learning-notes"
+description: "Short notes from building a small design system: contrast, focus, motion, and the habits that keep an interface usable."
+excerpt: "Field notes on contrast, focus, motion, and keeping a design system accessible as it grows."
+locale: en
+translationKey: "learning-notes"
+publishedAt: "2026-09-12"
+updatedAt: null
+category: "learning-notes"
+tags:
+  - learning
+  - accessibility
+  - design-systems
+draft: false
+featured: false
+cover: null
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+These are running notes from a fixture build: small observations that are easy to forget once a component starts to feel finished.
+
+## Contrast is a system property
+
+Checking one button is not enough. Hover states, muted captions, focus rings, and placeholder text all need to hold up in both themes. Put the ratios in tests so a palette tweak cannot quietly undo them.
+
+## Focus should never be a surprise
+
+Every interactive element needs a visible focus style from the design system, not from the browser default and not from a component-by-component patch. If focus disappears inside a dialog, keyboard users are stranded.
+
+<Callout variant="tip" title="Try the keyboard first">
+  Navigate a new page once with only Tab, Enter, and Escape before opening a mouse. It exposes most
+  focus-order mistakes in a minute.
+</Callout>
+
+## Motion should explain, not perform
+
+Short transitions help people notice a change of state. Longer decorative movement competes with reading. Respect reduced-motion preferences at the root and keep content visible if animations never run.
+
+## Keep tokens boring
+
+Semantic names such as surface, border, and primary are easier to keep consistent than colour names. A new theme then becomes a mapping exercise instead of a redesign.

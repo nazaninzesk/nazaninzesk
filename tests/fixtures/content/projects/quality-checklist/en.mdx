@@ -1,0 +1,63 @@
+---
+title: "Quality Checklist"
+slug: "quality-checklist"
+description: "A small browser-testing toolkit that packages accessible checks, visual snapshots, and release notes into one dependable workflow."
+locale: en
+translationKey: "quality-checklist"
+category: "software-testing"
+status: "maintained"
+projectType: "open-source"
+startedAt: "2026-02-03"
+completedAt: "2026-05-18"
+featured: true
+featuredOrder: 2
+draft: false
+cover: "./assets/cover.svg"
+technologies:
+  - "Playwright"
+  - "TypeScript"
+  - "Vitest"
+  - "GitHub Actions"
+repository: "https://example.com/fixtures/quality-checklist"
+demo: null
+githubRepo: null
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+## Overview
+
+Quality Checklist is a fixture project for testing project metadata, technology tags, and MDX layouts. It gathers the checks a small team repeats before every release into one readable command.
+
+## My Role
+
+I designed the check runner, wrote the Playwright fixtures, and documented how each check maps to a release decision.
+
+## Features
+
+- One command for accessibility, link, and layout checks.
+- Human-readable output that links back to the failing rule.
+- Deterministic fixtures for forms and navigation.
+
+## Testing approach
+
+<CodeTabs
+  tabs={[
+    {
+      label: "Run checks",
+      language: "bash",
+      code: "pnpm quality:check --url http://localhost:4174",
+    },
+    { label: "Vitest", language: "ts", code: "expect(findings).toHaveLength(0);" },
+  ]}
+/>
+
+<Details summary="What the fixture runner avoids">
+  It avoids shared browser state, hard-coded sleeps, and assertions that depend on animation timing.
+</Details>
+
+## Lessons learned
+
+A useful quality gate explains _why_ something failed. The project also pairs naturally with the [testing article](/journal/understanding-software-testing/).

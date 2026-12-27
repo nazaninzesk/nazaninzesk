@@ -1,0 +1,1038 @@
+/* Seasonal ambient background layer.
+ * Decorative, non-interactive, GPU-friendly transform/opacity animations.
+ * Seasonal colors come from --ambient-* tokens in themes.css. */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ambient-particle {
+  position: absolute;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ambient-particle--snow {
+  width: var(--w);
+  height: var(--h);
+  color: var(--ambient-snow);
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--ambient-snow) 55%, transparent));
+  animation: ambient-snow-fall var(--duration) linear var(--delay) infinite;
+}
+
+.ambient-snowflake {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ambient-particle--leaf,
+.ambient-particle--petal {
+  width: var(--w);
+  height: var(--h);
+  animation: ambient-sway-fall var(--duration) linear var(--delay) infinite;
+}
+
+.ambient-particle--leaf {
+  border-radius: 82% 8% 82% 8%;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 44%,
+      color-mix(in oklab, var(--ambient-leaf-b) 45%, var(--foreground)) 45% 55%,
+      transparent 56%
+    ),
+    linear-gradient(135deg, var(--ambient-leaf-a), var(--ambient-leaf-b));
+  box-shadow: 0 0 5px color-mix(in oklab, var(--ambient-leaf-a) 35%, transparent);
+}
+
+.ambient-particle--petal {
+  border-radius: 75% 0 75% 0;
+  background: linear-gradient(140deg, var(--ambient-petal-a), var(--ambient-petal-b));
+  box-shadow: 0 0 5px color-mix(in oklab, var(--ambient-petal-a) 38%, transparent);
+}
+
+.ambient-particle--mote,
+.ambient-particle--firefly {
+  width: var(--w);
+  height: var(--w);
+  border-radius: 999px;
+  animation:
+    ambient-float-drift var(--duration) ease-in-out var(--delay) infinite alternate,
+    ambient-glow var(--glow-duration) ease-in-out var(--delay) infinite alternate both;
+}
+
+.ambient-particle--mote {
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in oklab, var(--ambient-mote) 55%, var(--footer-foreground)),
+    var(--ambient-mote) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px color-mix(in oklab, var(--ambient-mote) 42%, transparent);
+}
+
+.ambient-particle--firefly {
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in oklab, var(--ambient-firefly) 65%, var(--footer-foreground)),
+    var(--ambient-firefly) 62%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 8px color-mix(in oklab, var(--ambient-firefly) 70%, transparent),
+    0 0 20px color-mix(in oklab, var(--ambient-firefly) 42%, transparent);
+}
+
+@keyframes ambient-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  7% {
+    opacity: var(--opacity);
+  }
+  90% {
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-sway-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: var(--opacity);
+  }
+  30% {
+    transform: translate3d(var(--drift-1), 32vh, 0) rotate(var(--spin-1));
+  }
+  65% {
+    transform: translate3d(var(--drift-2), 70vh, 0) rotate(var(--spin-2));
+  }
+  92% {
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translate3d(var(--drift-3), 114vh, 0) rotate(var(--spin-3));
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-float-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift-x), var(--drift-y), 0);
+  }
+}
+
+@keyframes ambient-glow {
+  from {
+    opacity: var(--opacity-low);
+  }
+  to {
+    opacity: var(--opacity);
+  }
+}
+
+/* Seasonal ground accumulation; sits above page content but below the footer and header. */
+.ambient-ground {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 160px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ambient-ground-bank {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: var(--ground-height, 0px);
+  transition: height 900ms linear;
+  filter: drop-shadow(0 -3px 5px color-mix(in oklab, var(--foreground) 14%, transparent));
+}
+
+.ambient-ground-bank__edge {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.ambient-ground-bank--winter .ambient-ground-bank__shade {
+  fill: var(--ambient-snow-bank-shade);
+}
+.ambient-ground-bank--winter .ambient-ground-bank__base {
+  fill: var(--ambient-snow-bank);
+}
+.ambient-ground-bank--winter .ambient-ground-bank__edge {
+  stroke: var(--ambient-snow-bank-light);
+}
+
+.ambient-ground-bank--spring .ambient-ground-bank__shade {
+  fill: var(--ambient-petal-a);
+  opacity: 0.5;
+}
+.ambient-ground-bank--spring .ambient-ground-bank__base {
+  fill: var(--ambient-petal-b);
+}
+.ambient-ground-bank--spring .ambient-ground-bank__edge {
+  stroke: color-mix(in oklab, var(--ambient-petal-b) 55%, var(--footer-foreground));
+}
+
+.ambient-ground-bank--summer .ambient-ground-bank__shade {
+  fill: color-mix(in oklab, var(--primary) 62%, var(--secondary));
+}
+.ambient-ground-bank--summer .ambient-ground-bank__base {
+  fill: color-mix(in oklab, var(--primary) 48%, var(--accent));
+}
+.ambient-ground-bank--summer .ambient-ground-bank__edge {
+  stroke: color-mix(in oklab, var(--accent) 60%, var(--footer-foreground));
+}
+
+.ambient-ground-bank--autumn .ambient-ground-bank__shade {
+  fill: var(--ambient-leaf-a);
+  opacity: 0.82;
+}
+.ambient-ground-bank--autumn .ambient-ground-bank__base {
+  fill: var(--ambient-leaf-b);
+}
+.ambient-ground-bank--autumn .ambient-ground-bank__edge {
+  stroke: color-mix(in oklab, var(--ambient-leaf-b) 55%, var(--footer-foreground));
+}
+
+.ambient-season-vignette {
+  position: absolute;
+  inset-inline-end: var(--vignette-end, clamp(10px, 2.6vw, 46px));
+  bottom: calc(var(--ground-height, 0px) - 7px);
+  width: clamp(48px, 5.8vw, 78px);
+  transform-origin: bottom center;
+  animation: ambient-vignette-in 520ms cubic-bezier(0.22, 0.8, 0.36, 1) both;
+  transition: inset-inline-end 720ms cubic-bezier(0.22, 0.8, 0.36, 1);
+  filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--foreground) 22%, transparent));
+}
+
+.ambient-season-vignette--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ambient-season-vignette--interactive:hover .ambient-vignette {
+  filter: brightness(1.04);
+}
+
+.ambient-season-vignette--moving .ambient-vignette {
+  animation: ambient-vignette-hop 720ms cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+.ambient-season-vignette[data-vignette-throwing="true"] .ambient-vignette {
+  animation: ambient-vignette-launch 430ms ease;
+}
+
+.ambient-vignette {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ambient-snowman__shadow,
+.ambient-spring__shadow,
+.ambient-summer__shadow,
+.ambient-autumn__shadow {
+  fill: var(--foreground);
+  opacity: 0.14;
+}
+
+/* Winter snowman */
+.ambient-snowman__twig {
+  fill: none;
+  stroke: var(--ambient-leaf-a);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ambient-snowman__body {
+  fill: var(--ambient-snow-bank-light);
+  stroke: var(--ambient-snow-bank-shade);
+  stroke-width: 2;
+}
+
+.ambient-snowman__scarf {
+  fill: var(--primary);
+}
+
+.ambient-snowman__hat {
+  fill: var(--secondary);
+}
+
+.ambient-snowman__hat-band {
+  fill: var(--primary);
+}
+
+.ambient-snowman__face {
+  fill: var(--footer);
+  color: var(--footer);
+}
+
+.ambient-snowman__nose {
+  fill: var(--ambient-leaf-a);
+}
+
+.ambient-snowman__cheek {
+  fill: var(--ambient-petal-a);
+  opacity: 0.55;
+}
+
+.ambient-snowman__button {
+  fill: var(--footer);
+}
+
+/* Spring blossoms and butterfly */
+.ambient-spring__stem {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ambient-spring__leaf {
+  fill: color-mix(in oklab, var(--primary) 58%, var(--accent));
+}
+
+.ambient-spring__petal {
+  fill: var(--ambient-petal-a);
+}
+
+.ambient-spring__petal-light {
+  fill: var(--ambient-petal-b);
+}
+
+.ambient-spring__center {
+  fill: var(--ambient-mote);
+}
+
+.ambient-spring__wing {
+  fill: var(--ambient-petal-b);
+  stroke: var(--ambient-petal-a);
+  stroke-width: 1.5;
+}
+
+.ambient-spring__wing-light {
+  fill: var(--ambient-petal-a);
+}
+
+.ambient-spring__body {
+  fill: none;
+  stroke: var(--footer);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Summer sunflowers */
+.ambient-summer__stem {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.ambient-summer__leaf,
+.ambient-summer__bud {
+  fill: color-mix(in oklab, var(--primary) 62%, var(--accent));
+}
+
+.ambient-summer__petal {
+  fill: var(--ambient-leaf-b);
+}
+
+.ambient-summer__center {
+  fill: var(--ambient-leaf-a);
+}
+
+.ambient-summer__center-inner {
+  fill: color-mix(in oklab, var(--ambient-leaf-a) 55%, var(--footer));
+}
+
+.ambient-summer__glow {
+  fill: var(--ambient-firefly);
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--ambient-firefly));
+  transition: opacity 300ms ease;
+}
+
+.ambient-ground[data-ground-season="summer"][data-ground-phase="night"] .ambient-summer__glow {
+  opacity: 0.9;
+}
+
+/* Autumn pumpkin and leaves */
+.ambient-autumn__pumpkin-body {
+  fill: var(--ambient-leaf-b);
+  stroke: var(--ambient-leaf-a);
+  stroke-width: 2;
+}
+
+.ambient-autumn__pumpkin-side {
+  fill: var(--ambient-leaf-a);
+  opacity: 0.88;
+}
+
+.ambient-autumn__pumpkin-rib {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ambient-leaf-a) 75%, var(--footer));
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.ambient-autumn__pumpkin-highlight {
+  fill: none;
+  stroke: color-mix(in oklab, var(--ambient-leaf-b) 45%, var(--footer-foreground));
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.ambient-autumn__stem {
+  fill: var(--secondary);
+}
+
+.ambient-autumn__leaf {
+  fill: color-mix(in oklab, var(--primary) 62%, var(--ambient-leaf-b));
+}
+
+/* Seasonal click reactions and interactive snowman projectiles */
+.ambient-interaction-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ambient-click-effect {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ambient-click-effect--spring {
+  width: 104px;
+  height: 104px;
+  transform-origin: 50% 100%;
+  animation: ambient-click-bloom 2500ms cubic-bezier(0.22, 0.8, 0.36, 1) both;
+}
+
+.ambient-click-art--spring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ambient-click-flower__stem {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.ambient-click-flower__leaf {
+  fill: color-mix(in oklab, var(--primary) 60%, var(--accent));
+}
+
+.ambient-click-flower__center {
+  fill: var(--ambient-mote);
+}
+
+.ambient-click-flower--rose .ambient-click-flower__petal {
+  fill: var(--ambient-petal-a);
+}
+
+.ambient-click-flower--gold .ambient-click-flower__petal {
+  fill: var(--ambient-leaf-b);
+}
+
+.ambient-click-flower--cream .ambient-click-flower__petal {
+  fill: var(--ambient-petal-b);
+}
+
+.ambient-click-flower--lavender .ambient-click-flower__petal {
+  fill: color-mix(in oklab, var(--ambient-petal-a) 48%, var(--accent));
+}
+
+@keyframes ambient-click-bloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -72%) scale(0.2);
+  }
+  12% {
+    opacity: 1;
+  }
+  24% {
+    transform: translate(-50%, -88%) scale(1.05);
+  }
+  32% {
+    transform: translate(-50%, -88%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -88%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -94%) scale(1);
+  }
+}
+
+.ambient-click-effect--summer {
+  width: 134px;
+  height: 150px;
+  transform-origin: 50% 100%;
+  animation: ambient-click-tree 3100ms cubic-bezier(0.22, 0.8, 0.36, 1) both;
+}
+
+.ambient-click-art--summer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ambient-click-tree__shadow {
+  fill: var(--foreground);
+  opacity: 0.14;
+}
+
+.ambient-click-tree__trunk {
+  fill: var(--ambient-leaf-a);
+}
+
+.ambient-click-tree__branch {
+  fill: none;
+  stroke: var(--ambient-leaf-a);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.ambient-click-tree__canopy circle {
+  fill: var(--primary);
+}
+
+.ambient-click-tree__canopy .ambient-click-tree__canopy-light {
+  fill: color-mix(in oklab, var(--primary) 50%, var(--accent));
+}
+
+@keyframes ambient-click-tree {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(0.08) rotate(-3deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate(-50%, -94%) scale(1.04) rotate(1deg);
+  }
+  46% {
+    transform: translate(-50%, -94%) scale(1) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -94%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -96%) scale(1.02) rotate(0deg);
+  }
+}
+
+.ambient-click-effect--autumn,
+.ambient-click-effect--winter {
+  width: 0;
+  height: 0;
+}
+
+.ambient-click-burst {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.ambient-burst-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: ambient-burst-fly 1550ms cubic-bezier(0.22, 0.7, 0.35, 1) both;
+}
+
+.ambient-burst-leaf {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  color: var(--ambient-leaf-b);
+}
+
+.ambient-burst-leaf:nth-child(3n) {
+  color: var(--ambient-leaf-a);
+}
+
+.ambient-burst-leaf:nth-child(4n) {
+  color: var(--ambient-petal-a);
+}
+
+.ambient-burst-leaf__body {
+  fill: currentColor;
+}
+
+.ambient-burst-leaf__vein {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 35%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ambient-burst-snow {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  color: var(--ambient-snow);
+}
+
+.ambient-burst-snow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--ambient-snow) 55%, transparent));
+}
+
+.ambient-burst-item--1 {
+  --bx: -74px;
+  --by: -54px;
+  --brot: -150deg;
+}
+.ambient-burst-item--2 {
+  --bx: -34px;
+  --by: -86px;
+  --brot: 160deg;
+}
+.ambient-burst-item--3 {
+  --bx: 16px;
+  --by: -78px;
+  --brot: 210deg;
+}
+.ambient-burst-item--4 {
+  --bx: 66px;
+  --by: -40px;
+  --brot: -170deg;
+}
+.ambient-burst-item--5 {
+  --bx: 82px;
+  --by: 12px;
+  --brot: 130deg;
+}
+.ambient-burst-item--6 {
+  --bx: 32px;
+  --by: 58px;
+  --brot: -190deg;
+}
+.ambient-burst-item--7 {
+  --bx: -26px;
+  --by: 52px;
+  --brot: 150deg;
+}
+.ambient-burst-item--8 {
+  --bx: -82px;
+  --by: 6px;
+  --brot: -130deg;
+}
+
+@keyframes ambient-burst-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.55);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--bx), var(--by)) rotate(var(--brot)) scale(1);
+  }
+}
+
+.ambient-projectile {
+  position: absolute;
+  left: var(--from-x);
+  top: var(--from-y);
+  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: ambient-projectile-flight 4350ms ease-in-out both;
+}
+
+.ambient-projectile::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 999px;
+}
+
+.ambient-projectile-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ambient-projectile--snowball {
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--footer-foreground),
+    var(--ambient-snow-bank-light) 52%,
+    var(--ambient-snow-bank-shade)
+  );
+  box-shadow:
+    0 0 6px color-mix(in oklab, var(--ambient-snow) 55%, transparent),
+    0 2px 3px rgb(16 20 18 / 0.18);
+  --s1: 60deg;
+  --s2: 120deg;
+  --s3: 180deg;
+  --s4: 240deg;
+  --s5: 300deg;
+  --s6: 360deg;
+}
+
+.ambient-projectile--returning {
+  pointer-events: none;
+  cursor: default;
+  animation: ambient-projectile-return 900ms cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+
+@keyframes ambient-projectile-return {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate3d(var(--r-mid-x), var(--r-mid-y), 0) rotate(180deg)
+      scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(var(--r-dx), var(--r-dy), 0) rotate(360deg)
+      scale(1);
+  }
+}
+
+.ambient-projectile--butterfly {
+  width: 31px;
+  height: 27px;
+  --s1: 10deg;
+  --s2: -8deg;
+  --s3: 12deg;
+  --s4: -10deg;
+  --s5: 8deg;
+  --s6: 0deg;
+}
+
+.ambient-projectile--butterfly .ambient-projectile-art {
+  animation: ambient-butterfly-flutter 180ms ease-in-out infinite alternate;
+}
+
+@keyframes ambient-butterfly-flutter {
+  from {
+    transform: scaleX(0.86);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ambient-projectile-butterfly__wing {
+  fill: var(--ambient-petal-b);
+  stroke: var(--ambient-petal-a);
+  stroke-width: 1.4;
+}
+
+.ambient-projectile-butterfly__wing--inner {
+  fill: var(--ambient-petal-a);
+}
+
+.ambient-projectile-butterfly__body {
+  fill: none;
+  stroke: var(--footer);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ambient-projectile--firefly {
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in oklab, var(--ambient-firefly) 65%, var(--footer-foreground)),
+    var(--ambient-firefly) 62%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 8px color-mix(in oklab, var(--ambient-firefly) 75%, transparent),
+    0 0 22px color-mix(in oklab, var(--ambient-firefly) 48%, transparent);
+  --s1: 6deg;
+  --s2: -4deg;
+  --s3: 8deg;
+  --s4: -6deg;
+  --s5: 4deg;
+  --s6: 0deg;
+}
+
+.ambient-projectile--acorn {
+  width: 26px;
+  height: 32px;
+  --s1: 120deg;
+  --s2: 240deg;
+  --s3: 300deg;
+  --s4: 420deg;
+  --s5: 480deg;
+  --s6: 560deg;
+}
+
+.ambient-projectile-acorn__nut {
+  fill: var(--ambient-leaf-b);
+  stroke: var(--ambient-leaf-a);
+  stroke-width: 1.2;
+}
+
+.ambient-projectile-acorn__cap {
+  fill: var(--ambient-leaf-a);
+}
+
+.ambient-projectile-acorn__stem {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes ambient-projectile-flight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(0.5);
+  }
+  1.5% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  10.92% {
+    transform: translate(-50%, -50%) translate3d(var(--a1-x), var(--a1-y), 0) rotate(var(--s1))
+      scale(1);
+  }
+  21.84% {
+    transform: translate(-50%, -50%) translate3d(var(--p1-x), var(--p1-y), 0) rotate(var(--s2))
+      scale(1);
+  }
+  33.33% {
+    transform: translate(-50%, -50%) translate3d(var(--p1-x), var(--p1-y), 0) rotate(var(--s2))
+      scale(1);
+  }
+  44.25% {
+    transform: translate(-50%, -50%) translate3d(var(--a2-x), var(--a2-y), 0) rotate(var(--s3))
+      scale(1);
+  }
+  55.17% {
+    transform: translate(-50%, -50%) translate3d(var(--p2-x), var(--p2-y), 0) rotate(var(--s4))
+      scale(1);
+  }
+  66.67% {
+    transform: translate(-50%, -50%) translate3d(var(--p2-x), var(--p2-y), 0) rotate(var(--s4))
+      scale(1);
+  }
+  77.59% {
+    transform: translate(-50%, -50%) translate3d(var(--a3-x), var(--a3-y), 0) rotate(var(--s5))
+      scale(1);
+  }
+  88.51% {
+    transform: translate(-50%, -50%) translate3d(var(--p3-x), var(--p3-y), 0) rotate(var(--s6))
+      scale(1);
+  }
+  98% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(var(--p3-x), var(--p3-y), 0) rotate(var(--s6))
+      scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--p3-x), var(--p3-y), 0) rotate(var(--s6))
+      scale(0.86);
+  }
+}
+
+.ambient-impact {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 999px;
+  opacity: 0;
+  animation: ambient-impact-puff 620ms ease-out both;
+}
+
+.ambient-impact--winter {
+  background: radial-gradient(
+    circle,
+    var(--ambient-snow-bank-light) 0%,
+    var(--ambient-snow-bank) 35%,
+    transparent 70%
+  );
+}
+
+.ambient-impact--spring {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--ambient-petal-b) 70%, var(--footer-foreground)) 0%,
+    color-mix(in oklab, var(--ambient-petal-a) 75%, transparent) 40%,
+    transparent 70%
+  );
+}
+
+.ambient-impact--summer {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--ambient-firefly) 72%, var(--footer-foreground)) 0%,
+    color-mix(in oklab, var(--ambient-firefly) 50%, transparent) 40%,
+    transparent 70%
+  );
+}
+
+.ambient-impact--autumn {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--ambient-leaf-b) 75%, var(--footer-foreground)) 0%,
+    color-mix(in oklab, var(--ambient-leaf-a) 55%, transparent) 40%,
+    transparent 70%
+  );
+}
+
+@keyframes ambient-impact-puff {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  22% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes ambient-vignette-launch {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  40% {
+    transform: rotate(-9deg) translateY(-4px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes ambient-vignette-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-20px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ambient-season-vignette--hit .ambient-vignette {
+  animation: ambient-vignette-hit 540ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes ambient-vignette-hit {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.08, 0.92) rotate(-8deg);
+  }
+  45% {
+    transform: scale(0.94, 1.06) rotate(7deg);
+  }
+  70% {
+    transform: scale(1.04, 0.97) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ambient-vignette-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  .ambient-ground {
+    height: 130px;
+  }
+
+  .ambient-season-vignette {
+    inset-inline-end: 8px;
+    width: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-layer,
+  .ambient-ground,
+  .ambient-interaction-layer {
+    display: none !important;
+  }
+}
+
+@media print {
+  .ambient-layer,
+  .ambient-ground,
+  .ambient-interaction-layer {
+    display: none !important;
+  }
+}

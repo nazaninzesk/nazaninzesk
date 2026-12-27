@@ -1,0 +1,61 @@
+---
+title: "Structuring React Projects"
+slug: "structuring-react-projects"
+description: "A calm folder structure for React projects: feature boundaries, shared primitives, and content that stays easy to edit."
+excerpt: "How a few clear boundaries make a React codebase easier to navigate, test, and grow."
+locale: en
+translationKey: "structuring-react-projects"
+publishedAt: "2026-10-08"
+updatedAt: null
+category: "software-engineering"
+tags:
+  - react
+  - architecture
+  - learning
+draft: false
+featured: true
+cover: "./assets/cover.svg"
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+A project structure should answer three questions quickly: where does a feature live, what is shared, and where does editable content come from? If the answer takes more than a glance, the structure is working against the team.
+
+## Start with features, not file types
+
+Grouping every component in one folder tells you what things are, but not why they belong together. A feature folder keeps the page, its local components, and its tests close enough to change in one sitting.
+
+```text
+src/
+  app/           routing, providers, layout
+  components/    shared UI and MDX primitives
+  features/      one folder per product area
+  lib/           pure helpers and integrations
+  content/       schemas, types, loaders
+content/         Markdown and MDX edited by the owner
+```
+
+## Keep content at the edge
+
+Content is easiest to maintain when it speaks in plain files and stable schemas. `content/` holds the writing; `src/content/` knows how to validate and read it.
+
+<Figure
+  src="./assets/cover.svg"
+  alt="Abstract diagram of a content folder feeding a validated build"
+  caption="Fixture illustration: content flows through validation before reaching the interface."
+/>
+
+## Make the design system explicit
+
+Tokens belong in CSS custom properties, not scattered hex values. Components should ask for semantic roles—surface, primary, muted text—so a theme change is one file, not a hunt.
+
+<Callout variant="note" title="A useful rule">
+  If a second component needs the same visual decision, make it a token or a primitive before making
+  a third copy.
+</Callout>
+
+## Leave room for growth
+
+A small site does not need a grand architecture. It needs boundaries that will still make sense when the first article, the fifth project, and a second language arrive. This fixture article shows the shape of that idea in practice; the [testing article](/journal/understanding-software-testing/) covers how to keep the result honest.

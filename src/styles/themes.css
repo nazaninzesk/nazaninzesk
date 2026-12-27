@@ -1,0 +1,119 @@
+/* Emerald Noir semantic tokens.
+ * Source palette: see DESIGN_SYSTEM.md. HEX is kept as the exact token value;
+ * derived translucency uses color-mix(in oklch, ...) in components.
+ * Accessibility adjustment: --input is darker/lighter than the source border
+ * token so form fields and outline buttons meet WCAG 2.2 non-text 3:1 contrast. */
+:root {
+  color-scheme: light;
+
+  --background: #f5f7f4;
+  --foreground: #101412;
+  --card: #ffffff;
+  --card-foreground: #101412;
+  --popover: #ffffff;
+  --popover-foreground: #101412;
+
+  --primary: #167d55;
+  --primary-hover: #116b47;
+  --primary-foreground: #ffffff;
+  --secondary: #28664f;
+  --secondary-foreground: #ffffff;
+
+  --muted: #e7ede8;
+  --muted-foreground: #52635a;
+  --accent: #d8ebdf;
+  --accent-foreground: #18382b;
+
+  --border: #dce5de;
+  --input: #74867b; /* adjusted from #dce5de: 3.58:1 on background, 3.86:1 on card */
+  --ring: #167d55;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --warning: #8a5a12;
+  --warning-surface: #fbf4e6;
+
+  --footer: #0e3b2b;
+  --footer-foreground: #f1f5f2;
+  --footer-muted: #b7d0c0;
+  --footer-accent: #94d3b0;
+  --footer-border: rgb(241 245 242 / 0.16);
+
+  --code-bg: #f0f4f1;
+  --code-border: #dce5de;
+  --code-foreground: #1b2a22;
+  --code-toolbar: #e7ede8;
+  --code-muted: #52635a;
+
+  --ambient-snow: #6f9ab3;
+  --ambient-snow-bank: #e3eef5;
+  --ambient-snow-bank-light: #f7fbfd;
+  --ambient-snow-bank-shade: #bcd4e3;
+  --ambient-leaf-a: #b5651d;
+  --ambient-leaf-b: #d49a2a;
+  --ambient-petal-a: #c97388;
+  --ambient-petal-b: #ecc0cc;
+  --ambient-mote: #c08a2e;
+  --ambient-firefly: #8a7a22;
+
+  --card-shadow: 0 1px 2px rgb(16 20 18 / 0.04), 0 20px 44px -30px rgb(16 20 18 / 0.22);
+  --elevated-shadow: 0 2px 4px rgb(16 20 18 / 0.05), 0 28px 60px -28px rgb(16 20 18 / 0.28);
+  --radius: 0.75rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #101412;
+  --foreground: #f1f5f2;
+  --card: #19231e;
+  --card-foreground: #f1f5f2;
+  --popover: #19231e;
+  --popover-foreground: #f1f5f2;
+
+  --primary: #52b788;
+  --primary-hover: #65c596;
+  --primary-foreground: #101412;
+  --secondary: #a8c5ae;
+  --secondary-foreground: #101412;
+
+  --muted: #24312a;
+  --muted-foreground: #9bafa3;
+  --accent: #244735;
+  --accent-foreground: #d8ebdf;
+
+  --border: #2d3c33;
+  --input: #6e8276; /* adjusted from #2d3c33: 3.94:1 on card, 4.53:1 on background */
+  --ring: #52b788;
+
+  --destructive: #f87171;
+  --destructive-foreground: #101412;
+  --warning: #f0b35a;
+  --warning-surface: #2b2415;
+
+  --footer: #0b1f17;
+  --footer-foreground: #f1f5f2;
+  --footer-muted: #9fb8aa;
+  --footer-accent: #7fd1a6;
+  --footer-border: rgb(241 245 242 / 0.12);
+
+  --code-bg: #0c1612;
+  --code-border: #26352d;
+  --code-foreground: #dce7e0;
+  --code-toolbar: #15221b;
+  --code-muted: #9bafa3;
+
+  --ambient-snow: #eef7fb;
+  --ambient-snow-bank: #c9deea;
+  --ambient-snow-bank-light: #eef6fa;
+  --ambient-snow-bank-shade: #92b0c2;
+  --ambient-leaf-a: #d98a3e;
+  --ambient-leaf-b: #f1c56b;
+  --ambient-petal-a: #e6a3b5;
+  --ambient-petal-b: #f5d6de;
+  --ambient-mote: #e8c779;
+  --ambient-firefly: #b7e36f;
+
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 22px 46px -30px rgb(0 0 0 / 0.7);
+  --elevated-shadow: 0 1px 0 rgb(255 255 255 / 0.04), 0 32px 64px -28px rgb(0 0 0 / 0.8);
+}

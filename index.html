@@ -1,31 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            text-align: center;
-            padding: 80px 20px;
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var isDark = false;
+        try {
+          isDark =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (_) {
+          isDark = false;
         }
-
-        h1 {
-            color: #333;
+        try {
+          var stored = localStorage.getItem("zahra-theme");
+          if (stored === "dark" || stored === "light") {
+            isDark = stored === "dark";
+          } else {
+            // First visit (or legacy value): detect from the system once and save it.
+            try {
+              localStorage.setItem("zahra-theme", isDark ? "dark" : "light");
+            } catch (_) {
+              // Storage may be unavailable; the detected theme still applies for this page load.
+            }
+          }
+        } catch (_) {
+          // Storage may be unavailable; keep the system-detected value.
         }
-
-        p {
-            color: #666;
-            font-size: 18px;
-        }
-    </style>
-</head>
-
-<body>
-    <h1>Hello World!</h1>
-    <p>Welcome to my first website.</p>
-</body>
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/lora-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Zahra Eskandari — Software Engineering Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

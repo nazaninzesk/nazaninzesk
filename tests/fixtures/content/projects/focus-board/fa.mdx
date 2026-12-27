@@ -1,0 +1,78 @@
+---
+title: "تخته تمرکز"
+slug: "focus-board"
+description: "تخته برنامه‌ریزی آرام و مناسب صفحه‌کلید که هفته شلوغ را به فهرستی کوتاه از کارهای قابل‌اتمام تبدیل می‌کند."
+locale: fa
+translationKey: "focus-board"
+category: "development"
+status: "completed"
+projectType: "personal"
+startedAt: "2026-01-12"
+completedAt: "2026-04-20"
+featured: true
+featuredOrder: 1
+draft: false
+cover: "./assets/cover.svg"
+technologies:
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Vite"
+repository: "https://example.com/fixtures/focus-board"
+demo: "https://example.com/fixtures/focus-board-demo"
+githubRepo: null
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+## نمای کلی
+
+**تخته تمرکز** یک مطالعه پروژه آزمایشی برای بررسی کارت‌ها، پالایه‌ها، صفحه جزئیات و محتوای MDX است. این پروژه یک پرسش کوچک را بررسی می‌کند: ابزار برنامه‌ریزی هفتگی چطور می‌تواند بی‌آنکه کم‌کاربردتر شود، آرام‌تر باشد؟
+
+## نقش من
+
+مسئول تعریف محصول، طراحی رابط، معماری فرانت‌اند و آزمون‌های خودکار این پروژه نمونه بوده‌ام.
+
+## ویژگی‌ها
+
+- **تمرکز هفتگی:** اولویت‌بندی بدون کشیدن و رها کردن، با سقف روشن برای هر روز.
+- **جریان مناسب صفحه‌کلید:** همه کارها بدون ماوس هم در دسترس‌اند.
+- **داده‌های محلی:** تخته‌ها در مرورگر می‌مانند و امکان ورود و خروج داده وجود دارد.
+- **رابط هماهنگ با پوسته:** حالت روشن، تیره و سیستم از یک نظام طراحی مشترک استفاده می‌کنند.
+
+<Figure
+  src="./assets/dashboard.svg"
+  alt="تصویر آزمایشی از تخته هفتگی تمرکز با سه ستون اولویت و کارت خلاصه"
+  caption="نمای آزمایشی: تخته هفتگی سه اولویت را در دید نگه می‌دارد."
+/>
+
+## معماری
+
+<MermaidDiagram chart="flowchart LR; UI[React UI] --> State[Board state]; State --> Storage[(Local storage)]; State --> A11y[Accessibility checks];" />
+
+<Callout variant="tip" title="یادداشت طراحی">
+  مفیدترین محدودیت، سقف سه اولویت در روز بود؛ همین کار رابط را ساده‌تر و تصمیم‌گیری را آسان‌تر کرد.
+</Callout>
+
+## پیاده‌سازی
+
+```ts title="prioritise.ts"
+type Task = { id: string; title: string; impact: number };
+
+export const pickDailyFocus = (tasks: Task[], limit = 3): Task[] =>
+  [...tasks].sort((a, b) => b.impact - a.impact).slice(0, limit);
+```
+
+## آزمون و کیفیت
+
+| لایه    | ابزار           | چه چیزی را اثبات می‌کند         |
+| ------- | --------------- | ------------------------------- |
+| واحد    | Vitest          | ترتیب اولویت و ورود داده        |
+| مؤلفه   | Testing Library | تعامل صفحه‌کلید و حالت‌های خالی |
+| سرتاسری | Playwright      | یک سفر کامل برنامه‌ریزی هفته    |
+
+## درس‌های آموخته
+
+محدودیت‌های کوچک خودشان یک ویژگی‌اند. سقف سه اولویت باعث شد متن‌ها روشن‌تر، وضعیت ساده‌تر و حالت خالی صادقانه‌تر شود. نوشته مرتبط در [یادداشت‌های آزمون نرم‌افزار](/fa/journal/understanding-software-testing/) در دسترس است.

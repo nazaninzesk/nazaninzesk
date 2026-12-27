@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" role="img" aria-label="Testing pyramid diagram with unit, integration, and browser layers">
+  <rect width="1100" height="680" rx="32" fill="#F5F7F4"/>
+  <g font-family="Manrope, Inter, Arial, sans-serif" fill="#101412">
+    <text x="80" y="86" font-size="28" font-weight="700">A practical testing pyramid</text>
+    <text x="80" y="122" font-size="18" fill="#52635A">Fast feedback at the base, real journeys at the top</text>
+    <polygon points="550,166 786,588 314,588" fill="#D8EBDF" stroke="#167D55" stroke-width="3"/>
+    <polygon points="550,286 746,588 354,588" fill="#A8D5BC" stroke="#167D55" stroke-width="3"/>
+    <polygon points="550,420 706,588 394,588" fill="#52B788" stroke="#167D55" stroke-width="3"/>
+    <text x="550" y="280" text-anchor="middle" font-size="26" font-weight="700">Browser tests</text>
+    <text x="550" y="404" text-anchor="middle" font-size="26" font-weight="700">Integration tests</text>
+    <text x="550" y="556" text-anchor="middle" font-size="28" font-weight="700" fill="#0E3B2B">Unit tests</text>
+    <g font-size="18" fill="#18382B">
+      <circle cx="836" cy="204" r="8" fill="#167D55"/><text x="860" y="211">Few, critical journeys</text>
+      <circle cx="836" cy="320" r="8" fill="#167D55"/><text x="860" y="327">Modules working together</text>
+      <circle cx="836" cy="470" r="8" fill="#167D55"/><text x="860" y="477">Many, fast, focused</text>
+    </g>
+  </g>
+</svg>

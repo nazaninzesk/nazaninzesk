@@ -1,0 +1,78 @@
+/* Print styles: focused on the résumé page but safe for every route. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  header[data-site-header="true"],
+  footer,
+  [data-fixture-banner="true"],
+  [data-print-hidden="true"],
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+
+  .shell {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+
+  .section {
+    padding-block: 0 !important;
+  }
+
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  article.resume-paper {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #ffffff;
+    --card-foreground: #111111;
+    --muted: #f4f4f4;
+    --muted-foreground: #444444;
+    --border: #d6d6d6;
+    --primary: #111111;
+    --accent: #f1f1f1;
+    --accent-foreground: #111111;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+
+  article.resume-paper a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  article.resume-paper section,
+  article.resume-paper li {
+    break-inside: avoid;
+  }
+
+  article.resume-paper h1,
+  article.resume-paper h2,
+  article.resume-paper h3 {
+    break-after: avoid;
+  }
+}

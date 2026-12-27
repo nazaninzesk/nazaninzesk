@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "coreSkills": [
+    "TypeScript",
+    "React",
+    "Playwright",
+    "Tailwind CSS",
+    "GitHub Actions",
+    "PostgreSQL"
+  ],
+  "categories": [
+    {
+      "id": "programming",
+      "title": {
+        "en": "Programming",
+        "fa": "برنامه‌نویسی"
+      },
+      "description": {
+        "en": "Languages I use to turn ideas into reliable, readable code.",
+        "fa": "زبان‌هایی که برای تبدیل ایده‌ها به کد خوانا و قابل‌اعتماد به کار می‌برم."
+      },
+      "skills": [
+        {
+          "name": "TypeScript",
+          "icon": "code",
+          "level": "proficient",
+          "description": {
+            "en": "Typed application code, shared schemas, and safer refactors.",
+            "fa": "کد نوع‌دار، قراردادهای مشترک و بازآرایی مطمئن‌تر."
+          },
+          "relatedProjects": ["focus-board", "quality-checklist"]
+        },
+        {
+          "name": "JavaScript",
+          "icon": "braces",
+          "level": "practiced",
+          "description": {
+            "en": "Modern browser APIs and accessible interactive behavior.",
+            "fa": "ای‌پی‌آی‌های مدرن مرورگر و رفتار تعاملی دسترس‌پذیر."
+          },
+          "relatedProjects": ["focus-board"]
+        },
+        {
+          "name": "Python",
+          "icon": "terminal",
+          "level": "learning",
+          "description": {
+            "en": "Small automation scripts and data exploration while learning.",
+            "fa": "اسکریپت‌های کوچک خودکارسازی و کاوش داده در مسیر یادگیری."
+          },
+          "relatedProjects": []
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": {
+        "en": "Frontend development",
+        "fa": "توسعه فرانت‌اند"
+      },
+      "description": {
+        "en": "Building calm, responsive interfaces from semantic foundations.",
+        "fa": "ساخت رابط‌های آرام و واکنش‌گرا بر پایه‌های معنایی."
+      },
+      "skills": [
+        {
+          "name": "React",
+          "icon": "component",
+          "level": "practiced",
+          "description": {
+            "en": "Composable interfaces, focused state, and clear component boundaries.",
+            "fa": "رابط‌های ترکیب‌پذیر، وضعیت متمرکز و مرزهای روشن مؤلفه‌ها."
+          },
+          "relatedProjects": ["focus-board"]
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "palette",
+          "level": "practiced",
+          "description": {
+            "en": "Token-driven layouts that stay consistent across themes and RTL.",
+            "fa": "چیدمان‌های مبتنی بر توکن که در پوسته‌ها و راست‌به‌چپ منسجم می‌مانند."
+          },
+          "relatedProjects": ["focus-board"]
+        },
+        {
+          "name": "Vite",
+          "icon": "zap",
+          "level": "practiced",
+          "description": {
+            "en": "Fast local feedback and deterministic static builds.",
+            "fa": "بازخورد سریع محلی و ساخت ایستای قطعی."
+          },
+          "relatedProjects": ["focus-board", "campus-notes"]
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "title": {
+        "en": "Software testing and QA",
+        "fa": "آزمون و تضمین کیفیت نرم‌افزار"
+      },
+      "description": {
+        "en": "Choosing the smallest check that proves the behaviour that matters.",
+        "fa": "انتخاب کوچک‌ترین بررسی که رفتار مهم را اثبات می‌کند."
+      },
+      "skills": [
+        {
+          "name": "Playwright",
+          "icon": "test-tube",
+          "level": "practiced",
+          "description": {
+            "en": "Browser journeys, resilient locators, and accessible interaction tests.",
+            "fa": "مسیرهای مرورگر، مکان‌یاب‌های پایدار و آزمون‌های تعامل دسترس‌پذیر."
+          },
+          "relatedProjects": ["quality-checklist"]
+        },
+        {
+          "name": "Vitest",
+          "icon": "flask-conical",
+          "level": "practiced",
+          "description": {
+            "en": "Fast tests for pure logic, schemas, and content transforms.",
+            "fa": "آزمون‌های سریع برای منطق خالص، طرح‌واره‌ها و تبدیل محتوا."
+          },
+          "relatedProjects": ["focus-board", "quality-checklist"]
+        },
+        {
+          "name": "Manual QA",
+          "icon": "clipboard-check",
+          "level": "learning",
+          "description": {
+            "en": "Keyboard reviews, edge-case exploration, and clear bug reports.",
+            "fa": "بازبینی صفحه‌کلید، کاوش حالت‌های مرزی و گزارش خطای روشن."
+          },
+          "relatedProjects": ["quality-checklist"]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": {
+        "en": "Development tools",
+        "fa": "ابزارهای توسعه"
+      },
+      "description": {
+        "en": "Everyday tools for versioning, automation, and data.",
+        "fa": "ابزارهای روزمره برای نسخه‌بندی، خودکارسازی و داده."
+      },
+      "skills": [
+        {
+          "name": "Git & GitHub",
+          "icon": "git-branch",
+          "level": "practiced",
+          "description": {
+            "en": "Small commits, clear history, and collaborative pull requests.",
+            "fa": "کامیت‌های کوچک، تاریخ روشن و درخواست‌های ادغام مشارکتی."
+          },
+          "relatedProjects": ["focus-board"]
+        },
+        {
+          "name": "GitHub Actions",
+          "icon": "workflow",
+          "level": "practiced",
+          "description": {
+            "en": "CI checks and static deployment pipelines that block broken builds.",
+            "fa": "بررسی‌های CI و خط لوله انتشار ایستا که ساخت خراب را متوقف می‌کند."
+          },
+          "relatedProjects": ["quality-checklist"]
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "database",
+          "level": "familiar",
+          "description": {
+            "en": "Relational modelling and clear SQL for small applications.",
+            "fa": "مدل‌سازی رابطه‌ای و SQL روشن برای برنامه‌های کوچک."
+          },
+          "relatedProjects": []
+        }
+      ]
+    }
+  ]
+}

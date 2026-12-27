@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL_VAR: ${{ vars.SITE_URL }}
+      BASE_PATH_VAR: ${{ vars.BASE_PATH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Resolve public URL and base path
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          site_url="${SITE_URL_VAR:-https://${owner}.github.io}"
+          if [ -n "${BASE_PATH_VAR}" ]; then
+            base_path="${BASE_PATH_VAR}"
+          elif [ "${repo}" = "${owner}.github.io" ]; then
+            base_path="/"
+          else
+            base_path="/${repo}/"
+          fi
+          printf 'SITE_URL=%s\nBASE_PATH=%s\n' "${site_url}" "${base_path}" >> "$GITHUB_ENV"
+          echo "Building ${site_url} at ${base_path}"
+      - run: pnpm build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

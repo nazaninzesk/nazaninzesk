@@ -1,0 +1,79 @@
+---
+title: "Focus Board"
+slug: "focus-board"
+description: "A calm, keyboard-friendly planning board that turns a cluttered week into a short list of finishable tasks."
+locale: en
+translationKey: "focus-board"
+category: "development"
+status: "completed"
+projectType: "personal"
+startedAt: "2026-01-12"
+completedAt: "2026-04-20"
+featured: true
+featuredOrder: 1
+draft: false
+cover: "./assets/cover.svg"
+technologies:
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "Vite"
+repository: "https://example.com/fixtures/focus-board"
+demo: "https://example.com/fixtures/focus-board-demo"
+githubRepo: null
+seo:
+  title: null
+  description: null
+  noindex: false
+---
+
+## Overview
+
+**Focus Board** is a fixture case study used to verify project cards, filters, detail pages, and rich MDX. It explores a small question: how might a weekly planning tool feel quieter without becoming less useful?
+
+## My Role
+
+I handled the product definition, interface design, frontend architecture, and automated testing for this sample project.
+
+## Features
+
+- **Weekly focus:** drag-free prioritisation with clear daily limits.
+- **Keyboard-first flow:** every action is reachable without a pointer.
+- **Local-first data:** boards stay in the browser with import and export.
+- **Theme-aware interface:** light and dark modes share one token set.
+
+<Figure
+  src="./assets/dashboard.svg"
+  alt="Fixture illustration of the weekly Focus Board with three prioritised columns and a summary card"
+  caption="Fixture screen: the weekly board keeps three priorities in view."
+/>
+
+## Architecture
+
+<MermaidDiagram chart="flowchart LR; UI[React UI] --> State[Board state]; State --> Storage[(Local storage)]; State --> A11y[Accessibility checks];" />
+
+<Callout variant="tip" title="Design note">
+  The most useful constraint was a hard limit of three priorities per day. It made the interface
+  simpler and the decisions easier.
+</Callout>
+
+## Implementation
+
+```ts title="prioritise.ts"
+type Task = { id: string; title: string; impact: number };
+
+export const pickDailyFocus = (tasks: Task[], limit = 3): Task[] =>
+  [...tasks].sort((a, b) => b.impact - a.impact).slice(0, limit);
+```
+
+## Testing and quality
+
+| Layer      | Tool            | What it proves                         |
+| ---------- | --------------- | -------------------------------------- |
+| Unit       | Vitest          | Priority ordering and data import      |
+| Component  | Testing Library | Keyboard interactions and empty states |
+| End-to-end | Playwright      | A full week-planning journey           |
+
+## Lessons learned
+
+Small constraints are a feature. Limiting the day to three priorities forced clearer copy, simpler state, and a more honest empty state. A related write-up lives in the [notes on software testing](/journal/understanding-software-testing/).

@@ -73,8 +73,8 @@
     "breadcrumb": "Breadcrumb"
   },
   "home": {
-    "seoTitle": "Zahra Eskandari — Software Test Engineer (QA)",
-    "seoDescription": "The professional portfolio of Zahra Eskandari, a software test engineer (QA) and computer engineering student: experience, education, skills, and more.",
+    "seoTitle": "Zahra Eskandari — Software Developer & QA Engineer",
+    "seoDescription": "The professional portfolio of Zahra Eskandari, a software developer and QA engineer: experience, education, skills, and more.",
     "portraitPlaceholderAlt": "Decorative botanical portrait placeholder illustration — not a photograph",
     "viewWork": "View my work",
     "viewResume": "View résumé",
@@ -93,8 +93,8 @@
     "introTitle": "A portfolio built with care",
     "introMore": "More about me",
     "skillsEyebrow": "Toolkit",
-    "skillsTitle": "Core skills",
-    "skillsIntro": "Technologies and practices I use for software testing and quality assurance.",
+    "skillsTitle": "Skills & tools",
+    "skillsIntro": "A practical toolkit for testing and building software.",
     "skillsViewAll": "View all skills",
     "careerEyebrow": "Experience",
     "careerTitle": "Career highlights",
@@ -112,15 +112,16 @@
     "beyondViewAll": "Explore beyond code",
     "contactEyebrow": "Contact",
     "contactTitle": "Let’s build something thoughtful.",
-    "contactBody": "I’m a software test engineer (QA) based in Tehran and always glad to connect about software quality, learning, and considerate teams.",
+    "contactBody": "I’m a software developer and QA engineer based in Tehran and always glad to connect about software quality, development, learning, and considerate teams.",
     "contactCta": "Get in touch",
     "contactUnavailable": "Direct contact details are being finalized. In the meantime, the portfolio and résumé are the best way to get to know my work.",
-    "contactViewResume": "View résumé"
+    "contactViewResume": "View résumé",
+    "skillsCoreBadge": "Core"
   },
   "about": {
     "eyebrow": "About",
     "seoTitle": "About",
-    "seoDescription": "About Zahra Eskandari, a software test engineer (QA) and computer engineering student based in Tehran.",
+    "seoDescription": "About Zahra Eskandari, a software developer and QA engineer based in Tehran.",
     "fallbackTitle": "About",
     "fallbackDescription": "Learn more about Zahra Eskandari and the purpose of this professional portfolio.",
     "linksTitle": "Keep exploring",
@@ -194,7 +195,7 @@
   "career": {
     "eyebrow": "Career",
     "title": "Career overview",
-    "description": "A clear view of my experience, education, and technical skills in software testing and development.",
+    "description": "A clear view of my experience, education, and technical skills in software development and testing.",
     "seoTitle": "Career overview",
     "seoDescription": "An overview of Zahra Eskandari’s experience, education, technical skills, and résumé.",
     "experienceTitle": "Experience",
@@ -318,7 +319,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let’s connect",
-    "description": "For conversations about software quality, testing roles, or collaboration, use one of the channels below.",
+    "description": "For conversations about software development, software quality, testing roles, or collaboration, use one of the channels below.",
     "seoTitle": "Contact",
     "seoDescription": "Get in touch with Zahra Eskandari about opportunities, projects, and collaboration.",
     "channelsTitle": "Direct channels",
@@ -472,7 +473,7 @@
     "projects": "View projects"
   },
   "footer": {
-    "intro": "The professional portfolio of Zahra Eskandari—a software test engineer (QA) with a focus on software quality.",
+    "intro": "The professional portfolio of Zahra Eskandari—a software developer and QA engineer with a focus on software quality.",
     "explore": "Explore",
     "career": "Career",
     "connect": "Connect",

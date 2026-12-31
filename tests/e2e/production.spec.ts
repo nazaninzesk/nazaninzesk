@@ -60,12 +60,16 @@ test.describe("production portfolio — default photo-free, logo-free static sit
     await expect(page.getByRole("link", { name: "Beyond Code" })).toHaveCount(0);
     await expect(header.getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/resume/");
 
-    await expect(page.getByText("Software Test Engineer (QA)").first()).toBeVisible();
+    await expect(page.getByText("Software Developer & QA Engineer").first()).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "The first case studies are taking shape." }),
     ).toBeVisible();
     await expect(page.locator("[data-project-card]")).toHaveCount(0);
     await expect(page.locator('[data-home-section="skills"]')).toBeVisible();
+    await expect(
+      page.locator('[data-home-section="skills"] [data-home-skill-category]'),
+    ).toHaveCount(4);
+    await expect(page.locator('[data-home-section="skills"] [data-skill-chip]')).toHaveCount(21);
     await expect(page.locator('[data-home-section="career"]')).toBeVisible();
     await expect(page.locator('[data-home-section="education"]')).toBeVisible();
     await expect(page.getByRole("heading", { name: "Latest from the journal" })).toHaveCount(0);

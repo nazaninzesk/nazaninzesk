@@ -1,10 +1,10 @@
 ---
 locale: en
-title: "Software Test Engineer (QA)"
+title: "Software Developer & QA Engineer"
 eyebrow: "Hello, I'm"
 headline: "Computer Engineering student"
-summary: "Software test engineer (QA) at Avid Arvand Development and Technology Company and computer engineering student at Islamic Azad University, Central Tehran Branch. My skills include manual testing, test case design, and test automation with Playwright."
-intro: "I'm Zahra Eskandari, a software test engineer (QA) based in Tehran. This site is a clear, honest record of my experience in software testing, the projects I'm building, and the skills I'm developing along the way."
+summary: "Software developer and QA engineer working with TypeScript, JavaScript, Python, and Node.js, with hands-on experience in manual testing and test automation with Playwright."
+intro: "I'm Zahra Eskandari, a software developer and QA engineer based in Tehran. This site is a clear, honest record of my experience in software testing and development, the projects I'm building, and the skills I'm developing along the way."
 tagline: null
 availability: null
 location: "Tehran, Iran"

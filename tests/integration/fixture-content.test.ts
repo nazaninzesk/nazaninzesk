@@ -60,8 +60,13 @@ describe("fixture content integration", () => {
 
   it("keeps production content honest and grounded in approved owner data", () => {
     const { manifest, brand, features, result } = getTestContent("production");
-    expect(manifest.profiles.en?.title).toBe("Software Test Engineer (QA)");
-    expect(manifest.profiles.fa?.title).toBe("کارشناس تست نرم‌افزار (QA)");
+    expect(manifest.profiles.en?.title).toBe("Software Developer & QA Engineer");
+    expect(manifest.profiles.fa?.title).toBe("برنامه‌نویس و کارشناس تست نرم‌افزار (QA)");
+    const avidEntry = manifest.experience.find(
+      (entry) => entry.locale === "en" && entry.slug === "avid-arvand-qa",
+    );
+    expect(avidEntry?.current).toBe(false);
+    expect(avidEntry?.endDate).toBe("2026-12");
     expect(manifest.projects).toHaveLength(0);
     expect(manifest.journal).toHaveLength(0);
     expect(manifest.bookshelf).toHaveLength(0);

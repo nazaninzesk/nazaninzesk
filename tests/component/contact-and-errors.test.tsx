@@ -147,7 +147,9 @@ describe("resume page and error handling", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Zahra Eskandari" }),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("Software Test Engineer (QA)").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Software Developer & QA Engineer").length).toBeGreaterThanOrEqual(
+      1,
+    );
     expect(screen.getByRole("heading", { name: "Professional summary" })).toBeInTheDocument();
     expect(
       screen.getByText(/A separate PDF résumé has not been published yet/),

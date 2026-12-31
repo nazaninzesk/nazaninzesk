@@ -5,8 +5,8 @@ position: "کارشناس تست نرم‌افزار (QA)"
 organization: "شرکت توسعه و فناوری آوید اروند"
 employmentType: "full-time"
 startDate: "2026-08"
-endDate: null
-current: true
+endDate: "2026-12"
+current: false
 location: "تهران، ایران"
 workArrangement: null
 description: "کارشناس تست نرم‌افزار (QA) در شرکت توسعه و فناوری آوید اروند در تهران."

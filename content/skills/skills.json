@@ -1,12 +1,12 @@
 {
   "version": 1,
   "coreSkills": [
-    "Manual Testing",
-    "Test Automation",
-    "Playwright",
-    "Test Case Design",
+    "JavaScript",
     "TypeScript",
-    "JavaScript"
+    "Playwright",
+    "Test Automation",
+    "Manual Testing",
+    "Python"
   ],
   "categories": [
     {

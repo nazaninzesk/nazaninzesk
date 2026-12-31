@@ -7,7 +7,9 @@ describe("photo-free and optional portrait hero layouts", () => {
   it("renders the production hero photo-free, logo-free, and with published owner content", () => {
     const { container } = renderApp({ path: "/", mode: "production" });
     expect(screen.getByRole("heading", { level: 1, name: "Zahra Eskandari" })).toBeInTheDocument();
-    expect(screen.getAllByText("Software Test Engineer (QA)").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Software Developer & QA Engineer").length).toBeGreaterThanOrEqual(
+      1,
+    );
     expect(container.querySelector("[data-portrait-image]")).toBeNull();
     expect(container.querySelector('img[src*="__fixtures__"]')).toBeNull();
     expect(container.querySelector(".hero-backdrop-img")).toHaveAttribute(
@@ -41,7 +43,11 @@ describe("photo-free and optional portrait hero layouts", () => {
       screen.getByRole("heading", { name: "The first case studies are taking shape." }),
     ).toBeInTheDocument();
     expect(container.querySelector("[data-project-card]")).toBeNull();
-    expect(container.querySelector('[data-home-section="skills"]')).not.toBeNull();
+    const skillsSection = container.querySelector('[data-home-section="skills"]');
+    expect(skillsSection).not.toBeNull();
+    expect(skillsSection?.querySelectorAll("[data-home-skill-category]")).toHaveLength(4);
+    expect(skillsSection?.querySelectorAll("[data-skill-chip]")).toHaveLength(21);
+    expect(skillsSection?.querySelectorAll('[data-core-skill="true"]')).toHaveLength(6);
     expect(container.querySelector('[data-home-section="career"]')).not.toBeNull();
     expect(container.querySelector('[data-home-section="education"]')).not.toBeNull();
     expect(screen.queryByRole("heading", { name: "Latest from the journal" })).toBeNull();

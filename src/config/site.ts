@@ -74,8 +74,8 @@ export const baseSiteConfig: SiteConfig = {
   resumePdf: { enabled: false, src: null },
   ogImage: "/images/og-default.png",
   contact: {
-    email: null,
-    github: null,
+    email: "nazaninzesk@gmail.com",
+    github: "https://github.com/nazaninzesk",
     linkedin: null,
   },
   journal: { pageSize: 6 },

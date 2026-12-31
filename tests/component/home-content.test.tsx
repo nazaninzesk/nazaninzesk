@@ -4,10 +4,10 @@ import { getTestContent } from "../helpers/content";
 import { renderApp } from "../helpers/render";
 
 describe("photo-free and optional portrait hero layouts", () => {
-  it("renders the production hero photo-free, logo-free, and without reserved image space", () => {
+  it("renders the production hero photo-free, logo-free, and with published owner content", () => {
     const { container } = renderApp({ path: "/", mode: "production" });
     expect(screen.getByRole("heading", { level: 1, name: "Zahra Eskandari" })).toBeInTheDocument();
-    expect(screen.getByText("Early-Career Software Engineer")).toBeInTheDocument();
+    expect(screen.getAllByText("Software Test Engineer (QA)").length).toBeGreaterThanOrEqual(1);
     expect(container.querySelector("[data-portrait-image]")).toBeNull();
     expect(container.querySelector('img[src*="__fixtures__"]')).toBeNull();
     expect(container.querySelector(".hero-backdrop-img")).toHaveAttribute(
@@ -21,12 +21,29 @@ describe("photo-free and optional portrait hero layouts", () => {
     );
     expect(screen.queryByRole("link", { name: "Download résumé" })).toBeNull();
     expect(screen.queryByText("Open to conversations")).toBeNull();
-    expect(container.querySelector("[data-social]")).toBeNull();
+    const socialIds = Array.from(
+      new Set(
+        Array.from(container.querySelectorAll("[data-social]")).map((link) =>
+          link.getAttribute("data-social"),
+        ),
+      ),
+    ).sort();
+    expect(socialIds).toEqual(["email", "github"]);
+    expect(container.querySelector('[data-social="email"]')).toHaveAttribute(
+      "href",
+      "mailto:nazaninzesk@gmail.com",
+    );
+    expect(container.querySelector('[data-social="github"]')).toHaveAttribute(
+      "href",
+      "https://github.com/nazaninzesk",
+    );
     expect(
       screen.getByRole("heading", { name: "The first case studies are taking shape." }),
     ).toBeInTheDocument();
     expect(container.querySelector("[data-project-card]")).toBeNull();
-    expect(container.querySelector('[data-home-section="skills"]')).toBeNull();
+    expect(container.querySelector('[data-home-section="skills"]')).not.toBeNull();
+    expect(container.querySelector('[data-home-section="career"]')).not.toBeNull();
+    expect(container.querySelector('[data-home-section="education"]')).not.toBeNull();
     expect(screen.queryByRole("heading", { name: "Latest from the journal" })).toBeNull();
   });
 

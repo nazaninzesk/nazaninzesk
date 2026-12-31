@@ -282,7 +282,8 @@ const main = async (): Promise<void> => {
     fa: readFrontmatter(rootDir, "content/profile/fa.md"),
   };
 
-  const browser = await chromium.launch();
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?.trim();
+  const browser = await chromium.launch(executablePath ? { executablePath } : {});
   try {
     const page = await browser.newPage({
       viewport: { width: 1200, height: 630 },

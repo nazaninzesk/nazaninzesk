@@ -38,7 +38,14 @@ test.describe("production portfolio — default photo-free, logo-free static sit
     await expect(page.locator("[data-portrait-image]")).toHaveCount(0);
     await expect(page.locator('img[src*="__fixtures__"]')).toHaveCount(0);
     await expect(page.locator("[data-fixture-banner]")).toHaveCount(0);
-    await expect(page.locator("[data-social]")).toHaveCount(0);
+    await expect(page.locator('[data-social="github"]').first()).toHaveAttribute(
+      "href",
+      "https://github.com/nazaninzesk",
+    );
+    await expect(page.locator('[data-social="email"]').first()).toHaveAttribute(
+      "href",
+      "mailto:nazaninzesk@gmail.com",
+    );
     await expect(page.getByText("Open to conversations")).toHaveCount(0);
 
     const nav = header.getByRole("navigation", { name: "Primary navigation" });
@@ -53,11 +60,14 @@ test.describe("production portfolio — default photo-free, logo-free static sit
     await expect(page.getByRole("link", { name: "Beyond Code" })).toHaveCount(0);
     await expect(header.getByRole("link", { name: "Resume" })).toHaveAttribute("href", "/resume/");
 
+    await expect(page.getByText("Software Test Engineer (QA)").first()).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "The first case studies are taking shape." }),
     ).toBeVisible();
     await expect(page.locator("[data-project-card]")).toHaveCount(0);
-    await expect(page.locator("[data-home-section]")).toHaveCount(0);
+    await expect(page.locator('[data-home-section="skills"]')).toBeVisible();
+    await expect(page.locator('[data-home-section="career"]')).toBeVisible();
+    await expect(page.locator('[data-home-section="education"]')).toBeVisible();
     await expect(page.getByRole("heading", { name: "Latest from the journal" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Download résumé/ })).toHaveCount(0);
 

@@ -89,6 +89,7 @@ const main = async (): Promise<void> => {
     siteUrl,
     basePath,
     fixture,
+    contact: site.contact,
   });
 
   console.log(`[build] ${fixture ? "Fixture" : "Production"} build complete -> ${outDir}`);

@@ -22,12 +22,20 @@ describe("site identity and opt-in brand assets", () => {
     expect(baseSiteConfig.portrait).toEqual({ mode: "off", src: null, alt: null });
     expect(baseSiteConfig.logo).toEqual({ enabled: false, src: null, alt: null });
     expect(baseSiteConfig.resumePdf).toEqual({ enabled: false, src: null });
-    expect(baseSiteConfig.contact).toEqual({ email: null, github: null, linkedin: null });
+    expect(baseSiteConfig.contact).toEqual({
+      email: "nazaninzesk@gmail.com",
+      github: "https://github.com/nazaninzesk",
+      linkedin: null,
+    });
     expect(baseSiteConfig.analytics.enabled).toBe(false);
     expect(baseSiteConfig.github.username).toBeNull();
     expect(baseSiteConfig.github.selectedRepositories).toEqual([]);
-    expect(getConfiguredSocialLinks(baseSiteConfig)).toEqual([]);
-    const serialized = JSON.stringify(baseSiteConfig);
+    expect(getConfiguredSocialLinks(baseSiteConfig).map((link) => [link.id, link.href])).toEqual([
+      ["github", "https://github.com/nazaninzesk"],
+      ["email", "mailto:nazaninzesk@gmail.com"],
+    ]);
+    // The approved contact handle is allowed; no other mockup/reference names may leak into config.
+    const serialized = JSON.stringify(baseSiteConfig).replaceAll("nazaninzesk", "");
     expect(serialized).not.toMatch(/nazanin|NZE|taskflow|pixora|devtracker/i);
   });
 
@@ -47,7 +55,7 @@ describe("site identity and opt-in brand assets", () => {
     expect(fixture.contact.email).toBe("fixture@example.com");
     expect(fixture.journal.pageSize).toBe(2);
     expect(baseSiteConfig.portrait.mode).toBe("off");
-    expect(baseSiteConfig.contact.email).toBeNull();
+    expect(baseSiteConfig.contact.email).toBe("nazaninzesk@gmail.com");
   });
 
   it("only returns configured social channels", () => {

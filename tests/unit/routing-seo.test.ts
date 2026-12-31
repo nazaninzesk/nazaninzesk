@@ -350,7 +350,7 @@ describe("sitemap, RSS, and search static outputs", () => {
       "en",
       translations.en,
     );
-    expect(new Set(productionDocs.map((doc) => doc.group))).toEqual(new Set(["pages"]));
+    expect(new Set(productionDocs.map((doc) => doc.group))).toEqual(new Set(["pages", "skills"]));
     expect(productionDocs.some((doc) => doc.title === "Projects")).toBe(true);
     expect(productionDocs.some((doc) => doc.title === "Journal")).toBe(false);
 

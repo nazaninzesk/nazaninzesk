@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
 import type { FeatureFlags } from "../../src/config/features";
+import type { SiteConfig } from "../../src/config/site";
 import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
@@ -39,6 +40,8 @@ export interface VerifyBuildOptions {
   siteUrl: string;
   basePath: string;
   fixture: boolean;
+  /** Owner-approved contact channels; their values are allowed in production output. */
+  contact?: SiteConfig["contact"];
 }
 
 export interface VerifyBuildResult {
@@ -110,7 +113,7 @@ const decodeHtmlEntities = (value: string): string =>
     .replaceAll("&gt;", ">");
 
 export const verifyBuildOutputs = (options: VerifyBuildOptions): VerifyBuildResult => {
-  const { outDir, manifest, features, fixture } = options;
+  const { outDir, manifest, features, fixture, contact } = options;
   const siteUrl = normalizeSiteUrl(options.siteUrl);
   const basePath = normalizeBasePath(options.basePath);
   const routes = getAllRoutes(manifest, features);
@@ -362,6 +365,16 @@ export const verifyBuildOutputs = (options: VerifyBuildOptions): VerifyBuildResu
       if (basePath !== "/") {
         stripped = stripped.replaceAll(basePath, "/");
         stripped = stripped.replaceAll(basePath.slice(0, -1), "");
+      }
+      for (const approvedValue of [contact?.email, contact?.github, contact?.linkedin]) {
+        const trimmed = approvedValue?.trim();
+        if (!trimmed) continue;
+        stripped = stripped.replaceAll(trimmed, "");
+        // Contact and résumé pages also print links without their protocol and trailing slash.
+        const displayForm = trimmed.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+        if (displayForm && displayForm !== trimmed) {
+          stripped = stripped.replaceAll(displayForm, "");
+        }
       }
       return stripped;
     };

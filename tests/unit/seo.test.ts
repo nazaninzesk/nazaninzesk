@@ -236,7 +236,7 @@ describe("structured data helpers", () => {
 
     const production = getTestContent("production");
     const productionProfile = getProfile(production.manifest, "en");
-    const noSocials = personJsonLd(
+    const ownerPerson = personJsonLd(
       production.site,
       production.manifest,
       productionProfile,
@@ -244,8 +244,11 @@ describe("structured data helpers", () => {
       siteUrl,
       basePath,
     );
-    expect(noSocials.sameAs).toBeUndefined();
-    expect(noSocials.knowsAbout).toBeUndefined();
+    expect(ownerPerson.sameAs).toEqual(["https://github.com/nazaninzesk"]);
+    expect(ownerPerson.knowsAbout).toEqual(
+      expect.arrayContaining(["Playwright", "Manual Testing", "TypeScript"]),
+    );
+    expect(ownerPerson.knowsLanguage).toEqual(["English"]);
   });
 
   it("builds WebSite, breadcrumb, CreativeWork, and BlogPosting nodes", () => {

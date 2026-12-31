@@ -1,5 +1,212 @@
 {
   "version": 1,
-  "coreSkills": [],
-  "categories": []
+  "coreSkills": [
+    "Manual Testing",
+    "Test Automation",
+    "Playwright",
+    "Test Case Design",
+    "TypeScript",
+    "JavaScript"
+  ],
+  "categories": [
+    {
+      "id": "testing-qa",
+      "title": {
+        "en": "Testing & QA",
+        "fa": "تست و تضمین کیفیت"
+      },
+      "description": {
+        "en": "Testing practices and tools for checking software quality.",
+        "fa": "روش‌ها و ابزارهای تست برای بررسی کیفیت نرم‌افزار."
+      },
+      "skills": [
+        {
+          "name": "Manual Testing",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "clipboard-check"
+        },
+        {
+          "name": "Test Scenario",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "clipboard-check"
+        },
+        {
+          "name": "Test Case Design",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "flask-conical"
+        },
+        {
+          "name": "UI Testing",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "test-tube"
+        },
+        {
+          "name": "End-to-End Testing",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "workflow"
+        },
+        {
+          "name": "Test Automation",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "zap"
+        },
+        {
+          "name": "Playwright",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "test-tube"
+        }
+      ]
+    },
+    {
+      "id": "programming-web",
+      "title": {
+        "en": "Programming & Web",
+        "fa": "برنامه‌نویسی و وب"
+      },
+      "description": {
+        "en": "Languages and web technologies I work with.",
+        "fa": "زبان‌ها و فناوری‌های وب که با آن‌ها کار می‌کنم."
+      },
+      "skills": [
+        {
+          "name": "JavaScript",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "braces"
+        },
+        {
+          "name": "TypeScript",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "code"
+        },
+        {
+          "name": "Python",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "terminal"
+        },
+        {
+          "name": "Node.js",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "workflow"
+        },
+        {
+          "name": "HTML & CSS",
+          "description": null,
+          "level": "familiar",
+          "relatedProjects": [],
+          "icon": "component"
+        },
+        {
+          "name": "REST API",
+          "description": null,
+          "level": "familiar",
+          "relatedProjects": [],
+          "icon": "zap"
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": {
+        "en": "Databases",
+        "fa": "پایگاه‌های داده"
+      },
+      "description": {
+        "en": "Databases and query skills.",
+        "fa": "پایگاه‌های داده و مهارت‌های کوئری."
+      },
+      "skills": [
+        {
+          "name": "MySQL",
+          "description": null,
+          "level": "familiar",
+          "relatedProjects": [],
+          "icon": "database"
+        },
+        {
+          "name": "SQL/DS",
+          "description": null,
+          "level": "familiar",
+          "relatedProjects": [],
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "id": "software-tools",
+      "title": {
+        "en": "Software & Tools",
+        "fa": "نرم‌افزارها و ابزارها"
+      },
+      "description": {
+        "en": "Software and tools I use day to day.",
+        "fa": "نرم‌افزارها و ابزارهایی که در کار روزمره به کار می‌برم."
+      },
+      "skills": [
+        {
+          "name": "Microsoft Word",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "clipboard-check"
+        },
+        {
+          "name": "Microsoft PowerPoint",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "palette"
+        },
+        {
+          "name": "Microsoft Visual Studio",
+          "description": null,
+          "level": "practiced",
+          "relatedProjects": [],
+          "icon": "code"
+        },
+        {
+          "name": "Git / GitHub",
+          "description": null,
+          "level": "familiar",
+          "relatedProjects": [],
+          "icon": "git-branch"
+        },
+        {
+          "name": "XPath",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "workflow"
+        },
+        {
+          "name": "Chrome DevTools",
+          "description": null,
+          "level": null,
+          "relatedProjects": [],
+          "icon": "terminal"
+        }
+      ]
+    }
+  ]
 }

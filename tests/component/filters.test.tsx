@@ -98,12 +98,16 @@ describe("Skills page filtering and search", () => {
     expect(container.querySelectorAll("[data-skill]")).toHaveLength(0);
   });
 
-  it("shows the honest empty state for production skills", async () => {
-    renderApp({ path: "/skills/", mode: "production" });
+  it("renders the published production skills catalog", async () => {
+    const { container } = renderApp({ path: "/skills/", mode: "production" });
     expect(
-      await screen.findByRole("heading", { name: "No skills published yet" }),
+      await screen.findByRole("heading", { level: 1, name: "Technical skills" }),
     ).toBeInTheDocument();
-    expect(screen.queryByLabelText("Search skills")).toBeNull();
+    expect(container.querySelectorAll("[data-skill-category]")).toHaveLength(4);
+    expect(container.querySelectorAll("[data-skill]")).toHaveLength(21);
+    expect(screen.getByLabelText("Search skills")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Testing & QA" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Databases" })).toBeInTheDocument();
   });
 });
 

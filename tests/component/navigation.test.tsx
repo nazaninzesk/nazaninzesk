@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { renderApp } from "../helpers/render";
 
 describe("header, primary navigation, and footer", () => {
-  it("renders the production header without logo, portrait, disabled features, or unconfigured social links", () => {
+  it("renders the production header without logo, portrait, or disabled features, with approved social links", () => {
     const { container } = renderApp({ path: "/", mode: "production" });
     const header = screen.getByRole("banner");
     const brand = header.querySelector('[data-brand-name="true"]');
@@ -28,7 +28,14 @@ describe("header, primary navigation, and footer", () => {
     expect(screen.queryByRole("link", { name: "Bookshelf" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Beyond Code" })).toBeNull();
     expect(container.querySelector("[data-portrait-image]")).toBeNull();
-    expect(container.querySelector("[data-social]")).toBeNull();
+    expect(container.querySelector('[data-social="github"]')).toHaveAttribute(
+      "href",
+      "https://github.com/nazaninzesk",
+    );
+    expect(container.querySelector('[data-social="email"]')).toHaveAttribute(
+      "href",
+      "mailto:nazaninzesk@gmail.com",
+    );
     expect(container.querySelector("[data-search-trigger]")).toBeNull();
     expect(screen.queryByText("Open to conversations")).toBeNull();
 
@@ -42,7 +49,10 @@ describe("header, primary navigation, and footer", () => {
       "href",
       "/privacy/",
     );
-    expect(within(footer).queryByRole("link", { name: /GitHub/ })).toBeNull();
+    expect(within(footer).getByRole("link", { name: /GitHub/ })).toHaveAttribute(
+      "href",
+      "https://github.com/nazaninzesk",
+    );
     expect(
       within(footer).getByText(/© \d{4} Zahra Eskandari\. All rights reserved\./),
     ).toBeInTheDocument();

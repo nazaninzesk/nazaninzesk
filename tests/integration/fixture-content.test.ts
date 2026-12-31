@@ -58,16 +58,26 @@ describe("fixture content integration", () => {
     expect((journal?.excerpt ?? "").length).toBeGreaterThan(20);
   });
 
-  it("keeps production content honest and minimal", () => {
+  it("keeps production content honest and grounded in approved owner data", () => {
     const { manifest, brand, features, result } = getTestContent("production");
-    expect(manifest.profiles.en?.title).toBe("Early-Career Software Engineer");
+    expect(manifest.profiles.en?.title).toBe("Software Test Engineer (QA)");
+    expect(manifest.profiles.fa?.title).toBe("کارشناس تست نرم‌افزار (QA)");
     expect(manifest.projects).toHaveLength(0);
     expect(manifest.journal).toHaveLength(0);
     expect(manifest.bookshelf).toHaveLength(0);
-    expect(manifest.experience).toHaveLength(0);
-    expect(manifest.education).toHaveLength(0);
+    expect(manifest.experience.map((entry) => [entry.locale, entry.slug]).sort()).toEqual([
+      ["en", "avid-arvand-qa"],
+      ["en", "iran-fun-photographer"],
+      ["fa", "avid-arvand-qa"],
+      ["fa", "iran-fun-photographer"],
+    ]);
+    expect(manifest.education.map((entry) => [entry.locale, entry.slug]).sort()).toEqual([
+      ["en", "bsc-computer-engineering"],
+      ["fa", "bsc-computer-engineering"],
+    ]);
     expect(manifest.certifications).toHaveLength(0);
-    expect(manifest.skills.categories).toHaveLength(0);
+    expect(manifest.skills.categories).toHaveLength(4);
+    expect(manifest.skills.categories.flatMap((category) => category.skills)).toHaveLength(21);
     expect(manifest.pages.map((page) => [page.locale, page.slug]).sort()).toEqual([
       ["en", "about"],
       ["en", "privacy"],
@@ -84,5 +94,8 @@ describe("fixture content integration", () => {
     expect(serialized).not.toContain("__fixtures__");
     expect(serialized).not.toContain("fixture@example.com");
     expect(serialized).not.toContain("Focus Board");
+    // Draft academic projects stay out of the published production manifest.
+    expect(serialized).not.toContain("Teta Energy");
+    expect(serialized).not.toContain("Captain");
   });
 });

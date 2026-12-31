@@ -191,6 +191,41 @@ describe("header, primary navigation, and footer", () => {
     await waitFor(() => expect(careerTrigger).toHaveAttribute("aria-expanded", "false"));
   });
 
+  it("navigates to the Career page from the Career link and opens the career menu from its chevron button", async () => {
+    const user = userEvent.setup();
+    renderApp({ path: "/", mode: "production" });
+    const header = screen.getByRole("banner");
+    const nav = within(header).getByRole("navigation", { name: "Primary navigation" });
+    const careerLink = within(nav).getByRole("link", { name: "Career" });
+    const careerMenu = within(nav).getByRole("button", { name: "Career menu" });
+
+    expect(careerLink).toHaveAttribute("href", "/career/");
+    expect(careerMenu).toHaveAttribute("aria-expanded", "false");
+    expect(within(nav).queryByRole("link", { name: "Experience" })).toBeNull();
+
+    await user.click(careerLink);
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Career overview" }),
+    ).toBeInTheDocument();
+    expect(within(nav).getByRole("link", { name: "Career" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(within(nav).queryByRole("link", { name: "Experience" })).toBeNull();
+
+    await user.click(careerMenu);
+    await waitFor(() => expect(careerMenu).toHaveAttribute("aria-expanded", "true"));
+    expect(within(nav).getByRole("link", { name: "Experience" })).toHaveAttribute(
+      "href",
+      "/experience/",
+    );
+    await user.click(within(nav).getByRole("link", { name: "Technical skills" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Technical skills" }),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(careerMenu).toHaveAttribute("aria-expanded", "false"));
+  });
+
   it("opens the Career dropdown on hover and keeps it closed after clicking Contact", async () => {
     const user = userEvent.setup();
     renderApp({ path: "/", mode: "production" });

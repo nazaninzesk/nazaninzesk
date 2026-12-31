@@ -36,7 +36,8 @@
     "languageSwitcherLabel": "Choose language",
     "search": "Search",
     "searchAria": "Search the portfolio",
-    "careerMenuAria": "Career pages"
+    "careerMenuAria": "Career pages",
+    "careerMenuToggle": "Career menu"
   },
   "social": {
     "github": "GitHub",
@@ -115,8 +116,7 @@
     "contactBody": "I’m a software developer and QA engineer based in Tehran and always glad to connect about software quality, development, learning, and considerate teams.",
     "contactCta": "Get in touch",
     "contactUnavailable": "Direct contact details are being finalized. In the meantime, the portfolio and résumé are the best way to get to know my work.",
-    "contactViewResume": "View résumé",
-    "skillsCoreBadge": "Core"
+    "contactViewResume": "View résumé"
   },
   "about": {
     "eyebrow": "About",

@@ -47,7 +47,6 @@ describe("photo-free and optional portrait hero layouts", () => {
     expect(skillsSection).not.toBeNull();
     expect(skillsSection?.querySelectorAll("[data-home-skill-category]")).toHaveLength(4);
     expect(skillsSection?.querySelectorAll("[data-skill-chip]")).toHaveLength(21);
-    expect(skillsSection?.querySelectorAll('[data-core-skill="true"]')).toHaveLength(6);
     expect(container.querySelector('[data-home-section="career"]')).not.toBeNull();
     expect(container.querySelector('[data-home-section="education"]')).not.toBeNull();
     expect(screen.queryByRole("heading", { name: "Latest from the journal" })).toBeNull();

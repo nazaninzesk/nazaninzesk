@@ -61,19 +61,27 @@ const navigationMenuTriggerStyle = cva(
 function NavigationMenuTrigger({
   className,
   children,
+  showIcon = true,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
+}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger> & {
+  showIcon?: boolean;
+}) {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       className={cn(navigationMenuTriggerStyle(), "group", className)}
       {...props}
     >
-      {children}{" "}
-      <ChevronDownIcon
-        className="relative top-px ms-1 size-3.5 opacity-70 transition duration-200 group-data-[state=open]:rotate-180"
-        aria-hidden="true"
-      />
+      {children}
+      {showIcon && (
+        <>
+          {" "}
+          <ChevronDownIcon
+            className="relative top-px ms-1 size-3.5 opacity-70 transition duration-200 group-data-[state=open]:rotate-180"
+            aria-hidden="true"
+          />
+        </>
+      )}
     </NavigationMenuPrimitive.Trigger>
   );
 }

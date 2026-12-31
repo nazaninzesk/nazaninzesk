@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
@@ -59,11 +60,29 @@ export const DesktopNavigation = ({ className }: { className?: string }) => {
           const active = isNavActive(location.pathname, item.href);
           if (item.id === "career" && careerItems.length > 0) {
             return (
-              <NavigationMenuItem key={item.id}>
-                <NavigationMenuTrigger
+              <NavigationMenuItem key={item.id} className="flex items-center gap-0.5">
+                <NavigationMenuLink
+                  asChild
                   className={cn(linkBase, careerActive ? linkActive : linkInactive)}
                 >
-                  {t(item.labelKey)}
+                  <Link
+                    to={item.href}
+                    aria-current={careerActive ? "page" : undefined}
+                    data-nav-item={item.id}
+                  >
+                    {t(item.labelKey)}
+                  </Link>
+                </NavigationMenuLink>
+                <NavigationMenuTrigger
+                  showIcon={false}
+                  aria-label={t("nav.careerMenuToggle")}
+                  data-career-menu-trigger="true"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-transparent p-0 text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+                >
+                  <ChevronDown
+                    className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden="true"
+                  />
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="w-64 p-0.5">

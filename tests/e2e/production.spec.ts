@@ -203,6 +203,38 @@ test.describe("production portfolio — default photo-free, logo-free static sit
     await expectCleanPage(page, watch);
   });
 
+  test("Career link opens the Career page and the chevron button opens the career menu", async ({
+    page,
+  }) => {
+    const watch = watchPage(page);
+    await gotoPrepared(page, "/");
+    const nav = page.getByRole("banner").getByRole("navigation", { name: "Primary navigation" });
+    const careerLink = nav.getByRole("link", { name: "Career", exact: true });
+    const careerMenu = nav.getByRole("button", { name: "Career menu" });
+
+    await expect(careerLink).toHaveAttribute("href", "/career/");
+    await expect(careerMenu).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Experience" })).toHaveCount(0);
+
+    await careerLink.click();
+    await expect(page).toHaveURL(/\/career\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Career overview" })).toBeVisible();
+    await expect(careerLink).toHaveAttribute("aria-current", "page");
+    await expect(nav.getByRole("link", { name: "Experience" })).toHaveCount(0);
+
+    await careerMenu.click();
+    await expect(careerMenu).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.getByRole("link", { name: "Experience" })).toHaveAttribute(
+      "href",
+      "/experience/",
+    );
+    await nav.getByRole("link", { name: "Technical skills" }).click();
+    await expect(page).toHaveURL(/\/skills\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Technical skills" })).toBeVisible();
+    await expect(careerMenu).toHaveAttribute("aria-expanded", "false");
+    await expectCleanPage(page, watch);
+  });
+
   test("Career opens on hover and clicking Contact does not reopen it", async ({ page }) => {
     const watch = watchPage(page);
     await gotoPrepared(page, "/");

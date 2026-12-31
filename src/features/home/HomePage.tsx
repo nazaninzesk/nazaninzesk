@@ -13,7 +13,6 @@ import { getConfiguredSocialLinks } from "@/config/social-links";
 import { formatDateRange } from "@/lib/dates";
 import { getAvailabilityLabel } from "@/lib/labels";
 import {
-  getCoreSkills,
   getEducation,
   getExperience,
   getFeaturedProjects,
@@ -53,10 +52,8 @@ export const HomePage = () => {
   const socialLinks = getConfiguredSocialLinks(site);
 
   const featuredProjects = features.projects ? getFeaturedProjects(manifest, locale, 3) : [];
-  const coreSkills = features.skills ? getCoreSkills(manifest.skills, locale).slice(0, 6) : [];
   const skillCategories = features.skills ? getSkillCategories(manifest.skills, locale) : [];
-  const hasSkills = coreSkills.length > 0 && skillCategories.length > 0;
-  const coreSkillNames = new Set(coreSkills.map((skill) => skill.name));
+  const hasSkills = skillCategories.length > 0;
   const experienceEntries = features.experience ? getExperience(manifest, locale).slice(0, 3) : [];
   const educationEntries = features.education ? getEducation(manifest, locale).slice(0, 2) : [];
   const education = educationEntries[0] ?? null;
@@ -231,32 +228,17 @@ export const HomePage = () => {
                         <ul className="mt-3 flex flex-wrap gap-1.5">
                           {category.skills.map((skill) => {
                             const Icon = getSkillIcon(skill.icon);
-                            const isCore = coreSkillNames.has(skill.name);
                             return (
                               <li
                                 key={skill.name}
                                 data-skill-chip={skill.name}
-                                data-core-skill={isCore ? "true" : undefined}
-                                className={cn(
-                                  "inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs leading-tight font-medium",
-                                  isCore
-                                    ? "border-primary/40 bg-accent text-foreground shadow-xs"
-                                    : "border-border bg-card/70 text-muted-foreground",
-                                )}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card/75 px-2 py-1 text-xs leading-tight font-medium text-foreground"
                               >
                                 <Icon
-                                  className={cn(
-                                    "size-3.5 shrink-0",
-                                    isCore ? "text-primary" : "text-muted-foreground",
-                                  )}
+                                  className="size-3.5 shrink-0 text-primary"
                                   aria-hidden="true"
                                 />
                                 <span>{skill.name}</span>
-                                {isCore && (
-                                  <span className="rounded-full bg-primary px-1.5 py-px text-[0.6rem] font-semibold text-primary-foreground">
-                                    {t("home.skillsCoreBadge")}
-                                  </span>
-                                )}
                               </li>
                             );
                           })}
@@ -269,9 +251,7 @@ export const HomePage = () => {
             )}
 
             {(hasCareerCard || hasEducationCard) && (
-              <div
-                className={cn("grid gap-4", hasCareerCard && hasEducationCard && "lg:grid-cols-2")}
-              >
+              <div className="grid gap-4">
                 {hasCareerCard && (
                   <Reveal delay={0.04} className="h-full">
                     <article
